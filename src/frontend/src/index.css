@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.5rem;
+        
+        /* Forensics theme - Light mode */
+        --background: 0.98 0 0;
+        --foreground: 0.15 0.05 240;
+        
+        --card: 1 0 0;
+        --card-foreground: 0.15 0.05 240;
+        
+        --popover: 1 0 0;
+        --popover-foreground: 0.15 0.05 240;
+        
+        --primary: 0.35 0.12 240;
+        --primary-foreground: 0.98 0 0;
+        
+        --secondary: 0.92 0.02 240;
+        --secondary-foreground: 0.15 0.05 240;
+        
+        --muted: 0.94 0.01 240;
+        --muted-foreground: 0.50 0.03 240;
+        
+        --accent: 0.92 0.02 240;
+        --accent-foreground: 0.15 0.05 240;
+        
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.98 0 0;
+        
+        --border: 0.88 0.01 240;
+        --input: 0.88 0.01 240;
+        --ring: 0.35 0.12 240;
+        
+        --chart-1: 0.488 0.243 264.376;
+        --chart-2: 0.627 0.265 303.9;
+        --chart-3: 0.704 0.191 22.216;
+        --chart-4: 0.769 0.188 70.08;
+        --chart-5: 0.577 0.245 27.325;
+    }
+
+    .dark {
+        /* Forensics theme - Dark mode */
+        --background: 0.145 0.02 240;
+        --foreground: 0.95 0.01 240;
+        
+        --card: 0.18 0.03 240;
+        --card-foreground: 0.95 0.01 240;
+        
+        --popover: 0.20 0.03 240;
+        --popover-foreground: 0.95 0.01 240;
+        
+        --primary: 0.488 0.243 264.376;
+        --primary-foreground: 0.98 0 0;
+        
+        --secondary: 0.25 0.03 240;
+        --secondary-foreground: 0.95 0.01 240;
+        
+        --muted: 0.25 0.03 240;
+        --muted-foreground: 0.60 0.02 240;
+        
+        --accent: 0.30 0.04 240;
+        --accent-foreground: 0.95 0.01 240;
+        
+        --destructive: 0.704 0.191 22.216;
+        --destructive-foreground: 0.98 0 0;
+        
+        --border: 0.30 0.03 240;
+        --input: 0.30 0.03 240;
+        --ring: 0.488 0.243 264.376;
+        
+        --chart-1: 0.488 0.243 264.376;
+        --chart-2: 0.627 0.265 303.9;
+        --chart-3: 0.704 0.191 22.216;
+        --chart-4: 0.769 0.188 70.08;
+        --chart-5: 0.577 0.245 27.325;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+}

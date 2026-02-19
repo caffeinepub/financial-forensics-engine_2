@@ -1,0 +1,23 @@
+{
+  "backend/main.mo": "Main Motoko actor that defines transaction and fraud detection types, stores transactions in a map, and provides an analyzeTransactions endpoint that returns dummy circular fund routing and smurfing detection results.",
+  "feature_evidence.json": "Feature evidence report mapping implemented features (CSV upload, graph visualization, fraud ring table, JSON download, homepage layout) to their corresponding files, components, and test IDs.",
+  "frontend-file-summaries.txt": "JSON-formatted summaries of all frontend source files describing their functionality, including components for CSV upload, graph visualization, fraud ring tables, and analysis display.",
+  "frontend/index.css": "Tailwind CSS configuration with custom CSS variables defining a forensics-themed color system using OKLCH color space for both light and dark modes.",
+  "frontend/index.html": "HTML entry point for the React application with title 'Financial Forensics Engine' and a root div for mounting the app.",
+  "frontend/src/App.tsx": "Main React application component that orchestrates CSV upload, transaction analysis, loading states, error handling, and displays results including graph visualization, fraud ring table, and analysis summary.",
+  "frontend/src/components/AnalysisSummary.tsx": "Card component displaying four analysis statistics (total accounts, suspicious accounts, fraud rings detected, processing time) with icons and color-coded styling.",
+  "frontend/src/components/CSVUploader.tsx": "File upload component that validates CSV structure for required columns (transaction_id, sender_id, receiver_id, amount, timestamp), reads file content, and triggers analysis callback.",
+  "frontend/src/components/DownloadButton.tsx": "Button component that converts AnalysisResult (including BigInt to Number conversion) to JSON and triggers browser download as 'fraud_analysis_results.json'.",
+  "frontend/src/components/FraudRingTable.tsx": "Displays a sortable table of detected fraud rings with pattern types, member counts, risk scores, and member accounts. Supports row selection to highlight rings in the graph visualization.",
+  "frontend/src/components/GraphVisualization.tsx": "Renders an interactive canvas-based force-directed graph visualization of transaction networks with nodes representing accounts and edges showing relationships. Implements physics simulation for node positioning and supports node selection and ring highlighting.",
+  "frontend/src/components/InstructionsSection.tsx": "Displays a card with CSV format requirements, including required columns (transaction_id, sender_id, receiver_id, amount, timestamp), timestamp format specifications, and detection pattern types.",
+  "frontend/src/components/LoadingIndicator.tsx": "Shows a loading spinner with text indicating transaction analysis is in progress.",
+  "frontend/src/hooks/useActor.ts": "Manages the backend actor instance with authentication support, creating authenticated or anonymous actors based on Internet Identity state and invalidating dependent queries when the actor changes.",
+  "frontend/src/hooks/useGraphData.ts": "Transforms analysis results into graph nodes and edges for visualization, creating nodes from suspicious accounts and fraud rings with color-coding based on risk levels and selection state.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides Internet Identity authentication context and hooks for login/logout functionality, managing AuthClient creation, identity persistence, and authentication state throughout the application.",
+  "frontend/src/hooks/useQueries.ts": "Defines a React Query mutation hook for analyzing transactions by sending CSV data to the backend actor and invalidating cached analysis results on success.",
+  "frontend/src/index.css": "Defines Tailwind CSS configuration with custom forensics-themed color variables for light and dark modes using OKLCH color space.",
+  "frontend/src/main.tsx": "Application entry point that sets up React Query and Internet Identity providers, then renders the root App component.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration with custom color palette using OKLCH color space, extended theme with custom fonts (Inter, JetBrains Mono), forensics-themed shadows, accordion animations, and plugins for typography, container queries, and animations.",
+  "project_state.json": "Project state file documenting a RIFT 2026 Hackathon submission for a graph-based financial crime detection engine that analyzes transaction networks to detect money muling patterns through cycle detection, smurfing analysis, and shell account identification with CSV upload and interactive visualization features."
+}

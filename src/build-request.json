@@ -1,0 +1,336 @@
+{
+  "kind": "build_request",
+  "title": "Money Muling Detection Engine - RIFT 2026 Hackathon Submission",
+  "projectName": "RIFT Forensics",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement CSV file upload functionality that accepts transaction data with columns: transaction_id (String), sender_id (String), receiver_id (String), amount (Float), timestamp (DateTime format YYYY-MM-DD HH:MM:SS). Parse and validate the CSV structure on upload.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Your web application MUST accept CSV file upload with the following exact structure"
+        ]
+      },
+      "acceptanceCriteria": [
+        "CSV upload component visible on homepage",
+        "Accepts CSV files with exact column structure specified",
+        "Validates column names and data types on upload",
+        "Provides clear error messages for invalid CSV format",
+        "Stores parsed transaction data in backend for analysis"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Build graph data structure from parsed CSV where each unique sender_id and receiver_id becomes a node, and each transaction creates a directed edge from sender to receiver with amount and timestamp metadata.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Account ID of sender (becomes a node)",
+          "Account ID of receiver (becomes a node)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Graph adjacency list or matrix representation created from transactions",
+        "All unique account IDs from sender_id and receiver_id columns become nodes",
+        "Directed edges represent money flow direction (sender → receiver)",
+        "Edge metadata includes transaction amount and timestamp",
+        "Graph supports efficient traversal for pattern detection algorithms"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement Circular Fund Routing detection algorithm that identifies cycles of length 3 to 5 in the transaction graph. All accounts in a detected cycle must be flagged as part of the same fraud ring with a unique ring_id.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Circular Fund Routing (Cycles)",
+          "Detect cycles of length 3 to 5",
+          "All accounts in a detected cycle should be flagged as part of the same ring"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Algorithm detects all cycles of length 3, 4, and 5 in directed graph",
+        "Uses depth-first search or similar graph traversal technique",
+        "Assigns unique ring_id to each detected cycle (e.g., RING_001, RING_002)",
+        "All accounts participating in a cycle are marked with pattern 'cycle_length_3', 'cycle_length_4', or 'cycle_length_5'",
+        "Returns list of fraud rings with pattern_type: 'cycle'"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement Smurfing pattern detection with fan-in detection (10+ senders to 1 receiver) and fan-out detection (1 sender to 10+ receivers). Apply temporal analysis to flag transactions within a 72-hour window as more suspicious.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Smurfing Patterns (Fan-in / Fan-out)",
+          "Fan-in: Multiple accounts send to one aggregator (10+ senders → 1 receiver)",
+          "Fan-out: One account disperses to many receivers (1 sender → 10+ receivers)",
+          "Transactions within a 72-hour window are more suspicious"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Fan-in: Detects accounts receiving from 10 or more unique senders",
+        "Fan-out: Detects accounts sending to 10 or more unique receivers",
+        "Temporal analysis groups transactions within 72-hour windows",
+        "Higher suspicion scores assigned to accounts with temporal clustering",
+        "Accounts flagged with 'fan_in', 'fan_out', or 'high_velocity' patterns",
+        "Creates fraud rings for smurfing patterns with pattern_type: 'smurfing'"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement Layered Shell Networks detection that identifies chains of 3 or more hops where intermediate accounts have only 2-3 total transactions, indicating shell account behavior.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Layered Shell Networks",
+          "Look for chains of 3+ hops where intermediate accounts have only 2–3 total transactions"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Algorithm traces transaction paths with 3 or more consecutive hops",
+        "Identifies intermediate accounts with total transaction count between 2-3",
+        "Flags shell accounts with 'shell_account' or 'layering' pattern",
+        "Creates fraud rings for layered networks with pattern_type: 'shell_network'",
+        "Includes source, intermediaries, and destination in ring membership"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement suspicion scoring system (0-100 scale) for each flagged account based on detected patterns, with higher scores for multiple pattern matches, temporal clustering, and network centrality. Sort suspicious_accounts array by suspicion_score in descending order.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "suspicion_score (Float, 0–100, sorted descending)",
+          "Novel suspicion scoring"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each suspicious account receives numeric score between 0-100",
+        "Scoring algorithm considers: number of patterns detected, temporal clustering, position in fraud rings, transaction velocity",
+        "Accounts with multiple detected patterns receive higher scores",
+        "suspicious_accounts array sorted by suspicion_score descending",
+        "Scoring methodology documented for transparency"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement false positive control to avoid flagging legitimate high-volume merchants or payroll accounts. Use heuristics such as consistent periodic patterns, high transaction counts with diverse counterparties, and balanced in/out ratios.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "False Positive Control: MUST NOT flag legitimate high-volume merchants or payroll accounts",
+          "Precision Target: ≥ 70% — minimize false positives"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Whitelist or reduce scores for accounts with consistent periodic transaction patterns (daily/weekly/monthly payroll)",
+        "Exclude accounts with very high transaction counts (100+) and diverse counterparties from smurfing detection",
+        "Apply balanced flow ratio check: accounts with similar inflow/outflow volumes are less suspicious",
+        "Precision target: ≥70% true positives among flagged accounts",
+        "Documented heuristics for false positive reduction"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Generate JSON output file with exact structure: suspicious_accounts array (account_id, suspicion_score, detected_patterns array, ring_id), fraud_rings array (ring_id, member_accounts array, pattern_type, risk_score), summary object (total_accounts_analyzed, suspicious_accounts_flagged, fraud_rings_detected, processing_time_seconds).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Downloadable JSON Output File",
+          "Provide a download button for a JSON file with the following EXACT format"
+        ]
+      },
+      "acceptanceCriteria": [
+        "JSON structure matches specification exactly with all required fields",
+        "suspicious_accounts sorted by suspicion_score descending",
+        "detected_patterns is array of pattern strings (e.g., ['cycle_length_3', 'high_velocity'])",
+        "Each suspicious account includes ring_id linking to fraud_rings",
+        "fraud_rings includes member_accounts array with all account IDs",
+        "summary.processing_time_seconds calculated from analysis start to completion",
+        "JSON validates against expected schema"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Create interactive graph visualization component that renders all account nodes and directed edges representing money flow. Highlight all identified money muling rings with distinct visual styling. Suspicious nodes must be visually distinct with different color, size, or border.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Interactive Graph Visualization",
+          "ALL identified money muling rings clearly highlighted",
+          "Suspicious nodes MUST be visually distinct (different color/size/border)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Graph visualization displays all unique account nodes from transaction data",
+        "Directed edges show money flow from sender to receiver",
+        "Suspicious accounts rendered with distinct visual treatment (red/orange color, larger size, or bold border)",
+        "All accounts belonging to detected fraud rings highlighted together (grouped coloring or ring overlay)",
+        "Interactive: hovering over nodes shows account details tooltip",
+        "Interactive: clicking nodes displays detailed account information panel",
+        "Graph layout algorithm prevents node overlap and edge crossing where possible"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Display Fraud Ring Summary Table in the UI showing each detected fraud ring with columns: Ring ID, Pattern Type, Member Count, Risk Score, Member Account IDs (comma-separated list).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Fraud Ring Summary Table",
+          "Display a table in the web UI showing each detected ring"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Table component renders all detected fraud rings",
+        "Columns: Ring ID, Pattern Type, Member Count, Risk Score, Member Account IDs",
+        "Member Account IDs displayed as comma-separated string",
+        "Table sortable by risk score",
+        "Table rows clickable to highlight corresponding ring in graph visualization",
+        "Responsive design for mobile and desktop viewing"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Implement JSON file download functionality that allows users to download the analysis results in the exact required JSON format with a clearly labeled download button.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Provide a download button for a JSON file"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Download button visible and clearly labeled after analysis completes",
+        "Button triggers JSON file download with appropriate filename (e.g., fraud_analysis_results.json)",
+        "Downloaded JSON matches exact specification format",
+        "File downloads work across major browsers (Chrome, Firefox, Safari, Edge)"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Optimize graph analysis algorithms to process datasets of up to 10,000 transactions and return results within 30 seconds. Display processing time in the summary section.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Processing Time: Upload to results display ≤ 30 seconds (datasets up to 10K transactions)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Analysis completes within 30 seconds for 10,000 transaction datasets",
+        "Cycle detection algorithm optimized (e.g., using DFS with memoization)",
+        "Fan-in/fan-out detection uses efficient data structures (hash maps)",
+        "Processing time measured and included in summary output",
+        "Loading indicator shown during processing",
+        "Performance tested with 10K transaction synthetic dataset"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Create homepage layout with prominent CSV upload component, clear instructions for file format, and results display sections for graph visualization, fraud ring table, and download button.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "CSV upload on homepage",
+          "Must be publicly accessible (no authentication)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Homepage features CSV upload as primary action",
+        "Clear instructions displayed: expected CSV format, column requirements",
+        "Upload button prominently styled and easy to find",
+        "Results sections initially hidden, displayed after successful analysis",
+        "Professional layout suitable for hackathon demo and evaluation",
+        "No authentication required to access or use the application"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Design a professional, forensics-themed visual style for the application with a color scheme that evokes financial analysis and investigation (dark blues, grays, accent colors for alerts). Use consistent typography and spacing throughout. Ensure the design is clean, modern, and suitable for a financial crime detection tool.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color scheme uses dark blues, grays, and alert accent colors (red/orange for suspicious items)",
+        "Typography is professional and readable",
+        "Consistent spacing and layout hierarchy",
+        "Graph visualization uses color scheme that distinguishes normal vs suspicious nodes",
+        "Overall aesthetic matches financial/forensics domain",
+        "Responsive design works on desktop and tablet devices"
+      ]
+    }
+  ],
+  "constraints": [
+    "JSON output must match exact specification format for test case validation",
+    "Cycle detection limited to lengths 3-5 only",
+    "Fan-in/fan-out threshold is exactly 10+ counterparties",
+    "Shell account detection requires exactly 2-3 total transactions for intermediaries",
+    "Temporal window for smurfing analysis is exactly 72 hours",
+    "Processing time must not exceed 30 seconds for 10K transactions",
+    "No authentication or login required for web application access",
+    "Suspicious accounts array must be sorted by suspicion_score in descending order"
+  ],
+  "nonGoals": [
+    "Real-time transaction monitoring or streaming data ingestion",
+    "Integration with actual banking APIs or live transaction feeds",
+    "User account management or multi-user access control",
+    "Historical data persistence across sessions",
+    "Machine learning model training or AI-based pattern detection",
+    "Mobile app development (web application only)",
+    "Multi-language support or internationalization",
+    "Blockchain or cryptocurrency transaction analysis",
+    "PDF report generation",
+    "Email notifications or alerts"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Abstract forensics network visualization background with interconnected nodes and glowing connections in dark blue and gray tones (forensics-hero.dim_1920x1080.png)",
+      "Small shield icon with magnifying glass symbolizing fraud detection in flat design style (fraud-shield-icon.dim_128x128.png)"
+    ],
+    "edits": []
+  }
+}

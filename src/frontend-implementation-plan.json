@@ -1,0 +1,153 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Money Muling Detection Engine - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement CSV file upload functionality with validation for transaction data",
+      "acceptanceCriteria": [
+        "CSV upload component visible on homepage",
+        "Accepts CSV files with exact column structure specified",
+        "Validates column names and data types on upload",
+        "Provides clear error messages for invalid CSV format"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CSVUploader.tsx",
+          "operation": "create",
+          "description": "Create CSV upload component that accepts files, validates structure (columns: transaction_id, sender_id, receiver_id, amount, timestamp in YYYY-MM-DD HH:MM:SS format), parses CSV content, and displays validation errors. Component should use shadcn/ui button and input components. Returns parsed CSV string to parent component."
+        },
+        {
+          "path": "frontend/src/hooks/useCSVParser.ts",
+          "operation": "create",
+          "description": "Create custom hook that validates CSV structure, checks for required columns (transaction_id, sender_id, receiver_id, amount, timestamp), validates data types (amount as Float, timestamp as DateTime), and returns validation errors and parsed data."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Create interactive graph visualization component showing accounts and money flow with highlighted fraud rings",
+      "acceptanceCriteria": [
+        "Graph visualization displays all unique account nodes from transaction data",
+        "Directed edges show money flow from sender to receiver",
+        "Suspicious accounts rendered with distinct visual treatment (red/orange color, larger size, or bold border)",
+        "All accounts belonging to detected fraud rings highlighted together (grouped coloring or ring overlay)",
+        "Interactive: hovering over nodes shows account details tooltip",
+        "Interactive: clicking nodes displays detailed account information panel",
+        "Graph layout algorithm prevents node overlap and edge crossing where possible"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/GraphVisualization.tsx",
+          "operation": "create",
+          "description": "Create interactive graph visualization component using a React graph library (react-force-graph-2d or vis-network). Display nodes for each unique account_id, directed edges for transactions, highlight suspicious accounts with red/orange styling and larger size, group fraud ring members with distinct colors or borders. Implement hover tooltips showing account_id and suspicion_score. Implement click handler to display detailed account panel. Use forensics color scheme (dark blues, grays, red/orange for alerts)."
+        },
+        {
+          "path": "frontend/src/components/AccountDetailsPanel.tsx",
+          "operation": "create",
+          "description": "Create side panel component that displays detailed information for a selected account: account_id, suspicion_score, detected_patterns array, ring_id, and related transactions. Use shadcn/ui card and sheet components for layout. Panel should be dismissible and positioned on the right side of the screen."
+        },
+        {
+          "path": "frontend/src/hooks/useGraphData.ts",
+          "operation": "create",
+          "description": "Create custom hook that transforms AnalysisResult into graph-compatible data structure with nodes array (id, label, color, size based on suspicion) and edges array (source, target, metadata). Map suspicious_accounts to highlighted nodes, apply fraud ring colors to ring members, and prepare data for graph visualization library."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Display Fraud Ring Summary Table showing detected rings with details",
+      "acceptanceCriteria": [
+        "Table component renders all detected fraud rings",
+        "Columns: Ring ID, Pattern Type, Member Count, Risk Score, Member Account IDs",
+        "Member Account IDs displayed as comma-separated string",
+        "Table sortable by risk score",
+        "Table rows clickable to highlight corresponding ring in graph visualization",
+        "Responsive design for mobile and desktop viewing"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/FraudRingTable.tsx",
+          "operation": "create",
+          "description": "Create data table component displaying fraud_rings array from AnalysisResult. Columns: ring_id, pattern_type, member count (derived from member_accounts.length), risk_score, member_accounts (comma-separated). Use shadcn/ui Table component. Implement sorting by risk_score. Add row click handler that emits event to highlight ring in graph visualization. Apply responsive styling for mobile and desktop."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Implement JSON file download functionality for analysis results",
+      "acceptanceCriteria": [
+        "Download button visible and clearly labeled after analysis completes",
+        "Button triggers JSON file download with appropriate filename (e.g., fraud_analysis_results.json)",
+        "Downloaded JSON matches exact specification format",
+        "File downloads work across major browsers (Chrome, Firefox, Safari, Edge)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/DownloadButton.tsx",
+          "operation": "create",
+          "description": "Create download button component that accepts AnalysisResult as prop, converts to JSON string with proper formatting, creates blob with application/json MIME type, triggers browser download with filename 'fraud_analysis_results.json'. Use shadcn/ui Button component with download icon. Component should be disabled until analysis completes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Create homepage layout with CSV upload, instructions, and results display sections",
+      "acceptanceCriteria": [
+        "Homepage features CSV upload as primary action",
+        "Clear instructions displayed: expected CSV format, column requirements",
+        "Upload button prominently styled and easy to find",
+        "Results sections initially hidden, displayed after successful analysis",
+        "Professional layout suitable for hackathon demo and evaluation",
+        "No authentication required to access or use the application"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Modify App component to create homepage layout. Add hero section with generated forensics-hero background image (frontend/public/assets/generated/forensics-hero.dim_1920x1080.png). Add InstructionsSection component showing CSV format requirements. Include CSVUploader component prominently at top. Add conditional rendering for results sections (GraphVisualization, FraudRingTable, AnalysisSummary, DownloadButton) that appear only after successful analysis. Implement state management for analysis results and loading states. Add backend analyzeTransactions call on CSV upload."
+        },
+        {
+          "path": "frontend/src/components/InstructionsSection.tsx",
+          "operation": "create",
+          "description": "Create instructions component that clearly explains CSV format requirements: required columns (transaction_id, sender_id, receiver_id, amount, timestamp), data types, and timestamp format (YYYY-MM-DD HH:MM:SS). Use shadcn/ui Card component. Include fraud-shield-icon (frontend/public/assets/generated/fraud-shield-icon.dim_128x128.png) as visual element. Apply forensics color scheme."
+        },
+        {
+          "path": "frontend/src/components/AnalysisSummary.tsx",
+          "operation": "create",
+          "description": "Create summary card component displaying AnalysisSummary data: total_accounts_analyzed, suspicious_accounts_flagged, fraud_rings_detected, processing_time_seconds. Use shadcn/ui Card component with stats layout. Format numbers with appropriate separators. Apply forensics styling."
+        },
+        {
+          "path": "frontend/src/components/LoadingIndicator.tsx",
+          "operation": "create",
+          "description": "Create loading indicator component shown during backend analysis processing (up to 30 seconds). Use shadcn/ui Spinner or skeleton components. Display message 'Analyzing transactions...' with progress indicator. Apply forensics color scheme."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Design professional forensics-themed visual style with financial investigation aesthetic",
+      "acceptanceCriteria": [
+        "Color scheme uses dark blues, grays, and alert accent colors (red/orange for suspicious items)",
+        "Typography is professional and readable",
+        "Consistent spacing and layout hierarchy",
+        "Graph visualization uses color scheme that distinguishes normal vs suspicious nodes",
+        "Overall aesthetic matches financial/forensics domain",
+        "Responsive design works on desktop and tablet devices"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global stylesheet with forensics theme: define CSS custom properties for color palette (dark blues #1e3a5f, #2c5f8d; grays #f8fafc, #64748b; alert colors red #ef4444, orange #f97316 for suspicious elements). Set professional typography using system font stack. Define consistent spacing scale. Add utility classes for forensics styling. Ensure dark background with light text for main content areas."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind configuration with forensics theme colors: primary (dark blue shades), secondary (gray shades), accent (red/orange for alerts), background (dark), foreground (light text). Configure typography scale for professional readability. Add responsive breakpoints. Integrate with shadcn/ui color system using CSS variables."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "frontend/src/App.tsx": "Main application component with CSV upload, analysis results display, graph visualization, fraud ring table, and footer with proper attribution.",
+  "frontend/src/components/CSVUploader.tsx": "CSV file upload component with validation for required columns (transaction_id, sender_id, receiver_id, amount, timestamp) and error handling.",
+  "frontend/src/components/InstructionsSection.tsx": "Displays CSV format requirements and detection patterns in a card layout with icons.",
+  "frontend/src/components/AnalysisSummary.tsx": "Shows analysis summary statistics including total accounts, suspicious accounts, fraud rings detected, and processing time.",
+  "frontend/src/components/DownloadButton.tsx": "Button component that downloads analysis results as JSON file with proper format conversion from BigInt to Number.",
+  "frontend/src/components/LoadingIndicator.tsx": "Loading spinner component displayed during transaction analysis processing.",
+  "frontend/src/components/FraudRingTable.tsx": "Sortable table displaying detected fraud rings with ring ID, pattern type, member count, risk score, and member accounts.",
+  "frontend/src/components/GraphVisualization.tsx": "Interactive canvas-based graph visualization with force-directed layout, node highlighting, hover tooltips, and click-to-view details panel; fixed useRef initialization to use null as initial value.",
+  "frontend/src/hooks/useQueries.ts": "React Query hook for analyzing transactions via backend actor with mutation handling.",
+  "frontend/src/hooks/useGraphData.ts": "Custom hook that transforms AnalysisResult into graph-compatible node and edge data structures with color coding for suspicious accounts and fraud rings.",
+  "frontend/src/index.css": "Global styles with forensics-themed OKLCH color system for both light and dark modes featuring dark blues, grays, and alert colors.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with forensics theme colors, custom fonts (Inter, JetBrains Mono), and custom shadows."
+}

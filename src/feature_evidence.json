@@ -1,0 +1,118 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-csv-file-upload-functionality-that-accepts-transaction-data-with-columns-transaction-id-string-sender-id-string-receiver-id-string-amount-float-timestamp-datetime-format-yyyy-mm-dd-hh-mm-ss-parse-and-validate-the-csv-structure-on-upload",
+      "featureTitle": "Implement CSV file upload functionality that accepts transaction data with columns: transaction_id (String), sender_id (String), receiver_id (String), amount (Float), timestamp (DateTime format YYYY-MM-DD HH:MM:SS). Parse and validate the CSV structure on upload.",
+      "files": [
+        "frontend/src/components/CSVUploader.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-interactive-graph-visualization-component-that-renders-all-account-nodes-and-directed-edges-representing-money-flow-highlight-all-identified-money-muling-rings-with-distinct-visual-styling-suspicious-nodes-must-be-visually-distinct-with-different-color-size-or-border",
+      "featureTitle": "Create interactive graph visualization component that renders all account nodes and directed edges representing money flow. Highlight all identified money muling rings with distinct visual styling. Suspicious nodes must be visually distinct with different color, size, or border.",
+      "files": [
+        "frontend/src/components/GraphVisualization.tsx",
+        "frontend/src/hooks/useGraphData.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-display-fraud-ring-summary-table-in-the-ui-showing-each-detected-fraud-ring-with-columns-ring-id-pattern-type-member-count-risk-score-member-account-ids-comma-separated-list",
+      "featureTitle": "Display Fraud Ring Summary Table in the UI showing each detected fraud ring with columns: Ring ID, Pattern Type, Member Count, Risk Score, Member Account IDs (comma-separated list).",
+      "files": [
+        "frontend/src/components/FraudRingTable.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-json-file-download-functionality-that-allows-users-to-download-the-analysis-results-in-the-exact-required-json-format-with-a-clearly-labeled-download-button",
+      "featureTitle": "Implement JSON file download functionality that allows users to download the analysis results in the exact required JSON format with a clearly labeled download button.",
+      "files": [
+        "frontend/src/components/DownloadButton.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-homepage-layout-with-prominent-csv-upload-component-clear-instructions-for-file-format-and-results-display-sections-for-graph-visualization-fraud-ring-table-and-download-button",
+      "featureTitle": "Create homepage layout with prominent CSV upload component, clear instructions for file format, and results display sections for graph visualization, fraud ring table, and download button.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AnalysisSummary.tsx",
+        "frontend/src/components/InstructionsSection.tsx",
+        "frontend/src/components/LoadingIndicator.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-professional-forensics-themed-visual-style-for-the-application-with-a-color-scheme-that-evokes-financial-analysis-and-investigation-dark-blues-grays-accent-colors-for-alerts-use-consistent-typography-and-spacing-throughout-ensure-the-design-is-clean-modern-and-suitable-for-a-financial-crime-detection-tool",
+      "featureTitle": "Design a professional, forensics-themed visual style for the application with a color scheme that evokes financial analysis and investigation (dark blues, grays, accent colors for alerts). Use consistent typography and spacing throughout. Ensure the design is clean, modern, and suitable for a financial crime detection tool.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
